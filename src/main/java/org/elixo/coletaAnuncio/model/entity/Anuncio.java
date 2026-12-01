@@ -72,11 +72,11 @@ public class Anuncio {
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "gerador_id", nullable = false)
-  private GeradorEntity geradorId;
+  private UUID geradorId; //depois corrigir com a entity implementada
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "categoria_id", nullable = false)
-  private CategoriaResiduoEntity categoriaId;
+  private UUID categoriaId; //depois corrigir com a entity implementada
 
   public Anuncio(
       String descricao,

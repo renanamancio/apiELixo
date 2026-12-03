@@ -3,6 +3,7 @@ package org.elixo.coletaAnuncio.model.entity;
 import com.github.f4b6a3.uuid.UuidCreator;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,7 +22,8 @@ import org.hibernate.annotations.Generated;
 @Table(name = "anuncio")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Anuncio {
+@AllArgsConstructor 
+public class AnuncioEntity {
 
   @Id
   @Column(name = "id", nullable = false, updatable = false)
@@ -78,7 +80,7 @@ public class Anuncio {
   @JoinColumn(name = "categoria_id", nullable = false)
   private UUID categoriaId; //depois corrigir com a entity implementada
 
-  public Anuncio(
+  public AnuncioEntity(
       String descricao,
       String conservacao,
       String cidade,
@@ -89,16 +91,16 @@ public class Anuncio {
       EstadoAnuncio estado,
       GeradorEntity gerador,
       CategoriaResiduoEntity categoria) {
-    this.descricao = Objects.requireNonNull(descricao, "descricao");
-    this.conservacao = Objects.requireNonNull(conservacao, "conservacao");
-    this.cidade = Objects.requireNonNull(cidade, "cidade");
-    this.bairro = Objects.requireNonNull(bairro, "bairro");
-    this.modalidade = Objects.requireNonNull(modalidade, "modalidade");
-    this.tipoMedida = Objects.requireNonNull(tipoMedida, "tipoMedida");
-    this.saldoDisponivel = Objects.requireNonNull(saldoDisponivel, "saldoDisponivel");
-    this.estado = Objects.requireNonNull(estado, "estado");
-    this.geradorId = Objects.requireNonNull(gerador, "gerador");
-    this.categoriaId = Objects.requireNonNull(categoria, "categoria");
+    this.descricao = descricao;
+    this.conservacao = conservacao;
+    this.cidade = cidade;
+    this.bairro = bairro;
+    this.modalidade = modalidade;
+    this.tipoMedida = tipoMedida;
+    this.saldoDisponivel = saldoDisponivel;
+    this.estado = estado;
+    this.geradorId = gerador;
+    this.categoriaId = categoria;
   }
 
   @PrePersist

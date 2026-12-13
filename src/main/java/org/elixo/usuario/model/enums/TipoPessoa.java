@@ -1,4 +1,4 @@
-package org.elixo.usuario.model.entity;
+package org.elixo.usuario.model.enums;
 
 public enum TipoPessoa {
     PF,

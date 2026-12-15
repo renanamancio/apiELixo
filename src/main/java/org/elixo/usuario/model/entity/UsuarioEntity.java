@@ -9,6 +9,7 @@ import lombok.*;
 import org.elixo.usuario.model.enums.StatusConta;
 import org.elixo.usuario.model.enums.TipoDocumento;
 import org.elixo.usuario.model.enums.TipoPessoa;
+import org.hibernate.annotations.Generated;
 
 import java.time.OffsetDateTime;
 import java.util.Objects;
@@ -33,7 +34,7 @@ public class UsuarioEntity {
     @Column(name = "nome", nullable = false, length = 150)
     private String nome;
 
-    @Setter
+
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_pessoa", nullable = false, updatable = false)
     private TipoPessoa tipoPessoa;

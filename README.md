@@ -5,7 +5,7 @@ Backend Java 25 e Quarkus 3.40.1.2 com PostgreSQL 19. O aplicativo móvel é man
 ## Executar no Windows
 
 1. Instale o JDK 25 e inicie o PostgreSQL 19. No pgAdmin, conecte-se a `127.0.0.1:5432` usando `postgres` como banco de manutenção.
-2. Em uma instalação nova, crie os bancos `elixo` (desenvolvimento) e `elixo_db` (testes). Defina como proprietário o usuário que executará as migrações. A migração cria o schema `elixo` em cada banco.
+2. Em uma instalação nova, crie os bancos `elixo` (desenvolvimento) e `elixo_db` (testes). Defina o usuário da aplicação como proprietário para que o Hibernate possa criar o schema `elixo`.
 3. Se ainda não tiver um `.env`, copie `.env.example` para `.env` na raiz. Preencha `DB_USER` e `DB_PASSWORD` com as credenciais locais. Use `DB_HOST`, `DB_PORT`, `DB_NAME` e `DB_TEST_NAME` para ajustar a conexão. Reserve um banco exclusivo para os testes.
 4. Na raiz do repositório, execute o Maven Wrapper.
 
@@ -13,7 +13,7 @@ Backend Java 25 e Quarkus 3.40.1.2 com PostgreSQL 19. O aplicativo móvel é man
 .\mvnw.cmd quarkus:dev
 ```
 
-O catálogo público responde em `http://localhost:8080/api/v1/categorias`. Em um banco recém-migrado, a resposta é `{"items":[],"nextCursor":null}`. A rota aceita `ativas`, `cursor` e `limit` (de 1 a 100, padrão 20). Em desenvolvimento, abra `http://localhost:8080/q/swagger-ui` para explorar o endpoint.
+O catálogo público responde em `http://localhost:8080/api/v1/categorias`. A rota aceita `ativas`, `cursor` e `limit` (de 1 a 100, padrão 20). Em desenvolvimento, abra `http://localhost:8080/q/swagger-ui` para explorar o endpoint.
 
 ## Estrutura e contratos
 
@@ -33,7 +33,7 @@ A listagem de categorias é pública. Os dois pacotes de segurança contêm apen
 
 As fontes de referência são `contratos-originais-v0.4/openapi.yaml` para REST e `contratos-originais-v0.4/WEBSOCKET.md` para o chat, no pacote de artefatos E-Lixo. O documento OpenAPI exposto pela aplicação descreve as rotas implementadas.
 
-O Flyway aplica os scripts de `src/main/resources/db/migration` e mantém seu histórico em `public.flyway_schema_history`. A V1 deriva do `schema.sql` v0.4 em revisão, preparado para um banco vazio. As tabelas de negócio ficam em `elixo`. Depois de aplicar uma versão, crie outra migração para evoluir o esquema.
+O Hibernate ORM usa `drop-and-create` em todos os perfis. Ao iniciar a aplicação, ele recria as tabelas do schema `elixo` a partir das entidades JPA. Os dados dessas tabelas são apagados a cada inicialização.
 
 ## Testes e execução do JAR
 
@@ -43,7 +43,7 @@ O Flyway aplica os scripts de `src/main/resources/db/migration` e mantém seu hi
 
 O comando executa testes do recurso e um teste HTTP da aplicação empacotada. O GitHub Actions usa o mesmo fluxo com uma instância PostgreSQL 19 exclusiva do job. Em Linux, use `bash ./mvnw -DskipITs=false verify`.
 
-Para executar o JAR, defina `DB_JDBC_URL`, `DB_USER` e `DB_PASSWORD` no ambiente de destino. O perfil de produção também aplica migrações ao iniciar. Revise a V1 antes de apontar para uma base com dados.
+Para executar o JAR, defina `DB_JDBC_URL`, `DB_USER` e `DB_PASSWORD` no ambiente de destino. Use um banco dedicado, pois o perfil de produção também recria as tabelas mapeadas ao iniciar.
 
 ```powershell
 java -jar target/quarkus-app/quarkus-run.jar

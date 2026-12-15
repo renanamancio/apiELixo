@@ -18,7 +18,7 @@ import java.util.UUID;
 @Table(name = "usuario")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Usuario {
+public class UsuarioEntity {
 
     @Id
     @Column(name = "id", nullable = false, updatable = false)
@@ -78,7 +78,7 @@ public class Usuario {
     private boolean simulacaoEmailElegivel = false;
 
 
-    public Usuario(UUID id, String firebaseUid, String nome, TipoPessoa tipoPessoa, String email) {
+    public UsuarioEntity(UUID id, String firebaseUid, String nome, TipoPessoa tipoPessoa, String email) {
         this.id = Objects.requireNonNull(id, "id");
         this.firebaseUid = Objects.requireNonNull(firebaseUid, "firebaseUid");
         this.nome = Objects.requireNonNull(nome, "nome");

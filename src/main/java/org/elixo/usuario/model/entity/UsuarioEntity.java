@@ -15,10 +15,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.GeneratedColumn;
 
 import java.time.OffsetDateTime;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 @Entity
 @Table(name = "usuario")
@@ -100,8 +97,21 @@ public class UsuarioEntity {
     @Column(name = "permissao", nullable = false) // Nome da coluna que guarda o valor do enum
     private Set<Permissao> permissoes = new HashSet<>();
 
-    public UsuarioEntity(UUID id, String firebaseUid, String nome, TipoPessoa tipoPessoa, String email) {
-        this.id = Objects.requireNonNull(id, "id");
+    public Set<Permissao> getPermissoes() {
+        return Collections.unmodifiableSet(this.permissoes);
+    }
+
+    public void adicionarPermissao(Permissao permissao) {
+        this.permissoes.add(Objects.requireNonNull(permissao, "permissao"));
+    }
+
+    public void removerPermissao(Permissao permissao) {
+        this.permissoes.remove(permissao);
+    }
+
+
+    public UsuarioEntity(String firebaseUid, String nome, TipoPessoa tipoPessoa, String email) {
+        this.id = UuidCreator.getTimeOrderedEpoch();
         this.firebaseUid = Objects.requireNonNull(firebaseUid, "firebaseUid");
         this.nome = Objects.requireNonNull(nome, "nome");
         this.tipoPessoa = Objects.requireNonNull(tipoPessoa, "tipoPessoa");
@@ -117,13 +127,5 @@ public class UsuarioEntity {
         }
         return StatusConta.ATIVA;
     }
-
-    @PrePersist
-    protected void onCreate() {
-        if (this.id == null) {
-            this.id = UuidCreator.getTimeOrderedEpoch();
-        }
-    }
-
 
 }

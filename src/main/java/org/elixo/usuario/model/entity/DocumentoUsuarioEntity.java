@@ -13,9 +13,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 @Entity
-@Table(
-        name = "documento_usuario",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"tipo"}))
+@Table(name = "documento_usuario")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class DocumentoUsuarioEntity {

@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.*;
+import org.elixo.usuario.model.enums.Permissao;
 import org.elixo.usuario.model.enums.StatusConta;
 import org.elixo.usuario.model.enums.TipoDocumento;
 import org.elixo.usuario.model.enums.TipoPessoa;
@@ -14,7 +15,9 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.GeneratedColumn;
 
 import java.time.OffsetDateTime;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -86,6 +89,16 @@ public class UsuarioEntity {
     @Column(name = "simulacao_email_elegivel", nullable = false)
     private boolean simulacaoEmailElegivel = false;
 
+
+    @ElementCollection(fetch = FetchType.EAGER) // Carrega junto com o usuário (comum para roles/permissões)
+    @CollectionTable(
+            name = "usuario_permissao", // Nome da tabela auxiliar que o JPA vai usar
+            joinColumns = @JoinColumn(name = "usuario_id")  // FK apontando para usuarios.id
+    )
+    @Getter(AccessLevel.NONE)
+    @Enumerated(EnumType.STRING) // Salva o texto ("GESTOR") em vez do número (0, 1, 2)
+    @Column(name = "permissao", nullable = false) // Nome da coluna que guarda o valor do enum
+    private Set<Permissao> permissoes = new HashSet<>();
 
     public UsuarioEntity(UUID id, String firebaseUid, String nome, TipoPessoa tipoPessoa, String email) {
         this.id = Objects.requireNonNull(id, "id");

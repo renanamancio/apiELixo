@@ -15,28 +15,33 @@ import java.util.UUID;
 @Entity
 @Table(
         name = "documento_usuario",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"usuario_id", "tipo"}))
+        uniqueConstraints = @UniqueConstraint(columnNames = {"tipo"}))
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class DocumentoUsuarioEntity {
 
     @Id
-    @Column(name = "usuario_id", nullable = false, updatable = false)
-    private UUID usuarioId;
+    @Column(name = "usuario_id")
+    private UUID usuarioId;  // Armazena o ID gerado pelo usuário
+
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @MapsId // Copia o ID de "usuario" para o campo "usuarioId" acima
+    @JoinColumn(name = "usuario_id", nullable = false, updatable = false)
+    private UsuarioEntity usuario;
 
 
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo", nullable = false, updatable = false)
     private TipoDocumento tipoDocumento;
 
-    @Setter
+    //@Setter
     @NotBlank
     @Size(max = 14)
     @Column(name = "valor", nullable = false, length = 14, unique = true)
     private String valor;
 
-    public DocumentoUsuarioEntity(UUID usuarioId, TipoDocumento tipoDocumento, String valor) {
-        this.usuarioId = Objects.requireNonNull(usuarioId, "usuarioId");
+    public DocumentoUsuarioEntity(UsuarioEntity usuario, TipoDocumento tipoDocumento, String valor) {
+        this.usuario = Objects.requireNonNull(usuario, "usuario");
         this.tipoDocumento = Objects.requireNonNull(tipoDocumento, "tipoDocumento");
         this.valor = Objects.requireNonNull(valor, "valor");
     }

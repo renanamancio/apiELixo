@@ -82,18 +82,19 @@ public class UsuarioBO {
     }
 
     @Transactional
-    public Optional<UsuarioEntity> buscarUsuarioComAcesso(String firebaseUid) {
+    public UsuarioEntity buscarUsuarioComAcesso(String firebaseUid) {
         Optional<UsuarioEntity> usuarioOp = usuarioDAO.buscarPorFirebaseUid(firebaseUid);
-
         if (usuarioOp.isEmpty()) {
-            return Optional.empty();
+            throw new UsuarioNaoEncontradoException("Usuário não encontrado");
         }
 
         UsuarioEntity usuario = usuarioOp.get();
-        if (usuario.getStatusConta() != StatusConta.ATIVA) {
-            return Optional.empty();
+        if (usuario.getStatusConta() == StatusConta.ENCERRADA) {
+            throw new ContaEncerradaException("Conta encerrada");
+        } else if (usuario.getStatusConta() == StatusConta.SUSPENSA) {
+            throw new ContaSuspensaException("Conta suspensa");
         }
-        return usuarioOp;
+        return usuario;
     }
 }
 

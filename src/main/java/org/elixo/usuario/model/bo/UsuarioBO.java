@@ -11,12 +11,11 @@ import org.elixo.usuario.model.entity.UsuarioEntity;
 import org.elixo.usuario.model.enums.StatusConta;
 import org.elixo.usuario.model.enums.TipoDocumento;
 import org.elixo.usuario.model.enums.TipoPessoa;
-import org.elixo.usuario.model.exception.ContaJaExisteException;
-import org.elixo.usuario.model.exception.DocumentoInvalidoException;
-import org.elixo.usuario.model.exception.DocumentoJaCadastradoException;
+import org.elixo.usuario.model.exception.*;
 import org.elixo.usuario.model.util.NormalizarDocumentos;
 import org.elixo.usuario.model.util.ValidarDocumento;
-import org.jspecify.annotations.NonNull;
+import org.elixo.usuario.security.exception.ContaEncerradaException;
+import org.elixo.usuario.security.exception.ContaSuspensaException;
 
 import java.util.Optional;
 
@@ -35,7 +34,9 @@ public class UsuarioBO {
     @Transactional
     public UsuarioEntity cadastrarUsuario(String firebaseUid, String email, CadastroRequestDTO requestDTO) {
         String valorDocumentoNormalizado = NormalizarDocumentos.normalizar(requestDTO.valorDocumento());
-
+        if (email == null) {
+            throw new EmailObrigatorioException("E-mail é obrigatório para cadastro");
+        }
         if (usuarioDAO.buscarPorFirebaseUid(firebaseUid).isPresent()) {
             throw new ContaJaExisteException("Usuário já cadastrado");
         }

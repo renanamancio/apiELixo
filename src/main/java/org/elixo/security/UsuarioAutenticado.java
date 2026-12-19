@@ -6,12 +6,10 @@ import io.quarkiverse.googlecloudservices.firebase.admin.runtime.authentication.
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.ForbiddenException;
 import jakarta.ws.rs.NotAuthorizedException;
 import org.elixo.usuario.model.bo.UsuarioBO;
 import org.elixo.usuario.model.entity.UsuarioEntity;
 
-import java.util.Optional;
 
 /**
  * Extrai os dados de quem fez a requisição do token do firebase
@@ -41,14 +39,10 @@ public class UsuarioAutenticado {
 
     /**
      * Retorna Usuário cadastrado e com conta ativa.
-     * OU Lança 403 se não tiver cadastro ou se conta estiver suspensa ou encerrada
+     * OU Lança 404 se não tiver cadastro ou  403 se conta estiver suspensa ou encerrada
      */
     public UsuarioEntity getUsuario() {
-        Optional<UsuarioEntity> usuarioOp = usuarioBO.buscarUsuarioComAcesso(getUid());
-        if (usuarioOp.isEmpty()) {
-            throw new ForbiddenException("Acesso negado");
-        }
-        return usuarioOp.get();
+        return usuarioBO.buscarUsuarioComAcesso(getUid());
     }
 
     private FirebaseToken getToken() {

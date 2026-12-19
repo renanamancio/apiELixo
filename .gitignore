@@ -45,3 +45,7 @@ nb-configuration.xml
 /.quarkus/cli/plugins/
 # TLS Certificates
 .certs/
+
+# Firebase credentials
+*firebase-adminsdk*.json
+*service-account*.json

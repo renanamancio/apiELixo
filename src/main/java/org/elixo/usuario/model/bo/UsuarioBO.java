@@ -8,6 +8,7 @@ import org.elixo.usuario.model.dao.UsuarioDAO;
 import org.elixo.usuario.model.dto.CadastroRequestDTO;
 import org.elixo.usuario.model.entity.DocumentoUsuarioEntity;
 import org.elixo.usuario.model.entity.UsuarioEntity;
+import org.elixo.usuario.model.enums.StatusConta;
 import org.elixo.usuario.model.enums.TipoDocumento;
 import org.elixo.usuario.model.enums.TipoPessoa;
 import org.elixo.usuario.model.exception.ContaJaExisteException;
@@ -15,6 +16,9 @@ import org.elixo.usuario.model.exception.DocumentoInvalidoException;
 import org.elixo.usuario.model.exception.DocumentoJaCadastradoException;
 import org.elixo.usuario.model.util.NormalizarDocumentos;
 import org.elixo.usuario.model.util.ValidarDocumento;
+import org.jspecify.annotations.NonNull;
+
+import java.util.Optional;
 
 /**
  * Classe responsável por lidar com as regras de negócios relativas ao Usuário
@@ -76,5 +80,21 @@ public class UsuarioBO {
 
         return usuario;
     }
+
+    @Transactional
+    public Optional<UsuarioEntity> buscarUsuarioComAcesso(String firebaseUid) {
+        Optional<UsuarioEntity> usuarioOp = usuarioDAO.buscarPorFirebaseUid(firebaseUid);
+
+        if (usuarioOp.isEmpty()) {
+            return Optional.empty();
+        }
+
+        UsuarioEntity usuario = usuarioOp.get();
+        if (usuario.getStatusConta() != StatusConta.ATIVA) {
+            return Optional.empty();
+        }
+        return usuarioOp;
+    }
 }
+
 

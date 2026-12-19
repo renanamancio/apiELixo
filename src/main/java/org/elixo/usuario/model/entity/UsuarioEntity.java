@@ -11,6 +11,7 @@ import org.elixo.usuario.model.enums.StatusConta;
 import org.elixo.usuario.model.enums.TipoDocumento;
 import org.elixo.usuario.model.enums.TipoPessoa;
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.GeneratedColumn;
 
@@ -61,17 +62,12 @@ public class UsuarioEntity {
     private OffsetDateTime encerradoEm;
 
     @Enumerated(EnumType.STRING)
-    @GeneratedColumn("""
-            case when encerrado_em is null then
-                case tipo_pessoa when 'PF' then 'CPF' else 'CNPJ' end
-            end
-            """)
     @Column(name = "tipo_documento_ativo", insertable = false, updatable = false)
     private TipoDocumento tipoDocumentoAtivo;
 
-    @Generated
-    @ColumnDefault("now()")
-    @Column(name = "criado_em", nullable = false, insertable = false, updatable = false)
+
+    @CreationTimestamp
+    @Column(name = "criado_em", nullable = false, updatable = false)
     private OffsetDateTime criadoEm;
 
     @Version
